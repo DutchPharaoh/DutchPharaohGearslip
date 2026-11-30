@@ -7,7 +7,7 @@ based on JohninNL's Gearslip patches from `nl-morphe-patches`.
 
 Click the button below, or add this repository to Morphe Manager: https://github.com/DutchPharaoh/DutchPharaohGearslip
 
-<a href="https://morphe.software/add-source?github=DutchPharaoh/DutchPharaohGearslip">
+<a href="https://morphe.software/add-source?github=DutchPharaoh/DutchPharaohGearslip&name=DutchPharaoh%20Gearslip%20Patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
