@@ -1,0 +1,5 @@
+## 1.0.0 (2026-11-30)
+
+### ✨ New Features
+
+* Gearslip 0.4.0-alpha patches based on JohninNL's nl-morphe-patches ([30f5469](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/30f54699fb70d3fa3aa7d7a61336bafacdf7deb4))
