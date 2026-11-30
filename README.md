@@ -24,6 +24,12 @@ A patched APK has a different signature, so it cannot update an official install
 | 1 | [**Gearslip**](PATCHES.md#gearslip-appseb3thehackergearslip) | 1 | `0.4.0-alpha` | [`app.seb3thehacker.gearslip`](https://play.google.com/store/apps/details?id=app.seb3thehacker.gearslip) |
 <!-- PATCHES_END -->
 
+## Own additions
+
+| Patch | What it does |
+| --- | --- |
+| **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
+
 ## Status of JohninNL's Gearslip-related patches
 
 | Patch (JohninNL) | Status in this repository |
