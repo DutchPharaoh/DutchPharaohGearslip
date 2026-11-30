@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.0.0...v1.1.0) (2026-11-30)
+
+### ✨ New Features
+
+* Waze pinch to zoom in Gearslip ([807ca6d](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/807ca6d8c591f5d443150f51abfb2466ef3ffbdc))
+
 ## 1.0.0 (2026-11-30)
 
 ### ✨ New Features
