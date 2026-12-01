@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.4.0...v1.4.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Raise the pin limit where the app is actually pinned ([e57bdc2](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/e57bdc2d8d2093537302bfe89a70de82b5e3175d))
+
 ## [1.4.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.3.0...v1.4.0) (2026-12-01)
 
 ### ✨ New Features
