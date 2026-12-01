@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.2.1...v1.3.0) (2026-12-01)
+
+### ✨ New Features
+
+* Nav bar pin limit and 24-hour arrival time ([1e8902c](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/1e8902c8dd826fb244070de98e95f72d87676601))
+
 ## [1.2.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.2.0...v1.2.1) (2026-12-01)
 
 ### 🐛 Bug Fixes

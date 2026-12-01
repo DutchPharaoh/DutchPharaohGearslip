@@ -1,7 +1,34 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "patches": [
+    {
+      "name": "24-hour arrival time",
+      "description": "Shows the arrival time of navigation apps as a 24-hour clock (21:03) instead of 9:03 p.m.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.seb3thehacker.gearslip",
+          "name": "Gearslip",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1F1F1F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.4.0-alpha",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "High resolution video",
       "description": "Uses the car's sharpest video format, up to 1920x1080, on cars whose touchscreen reports a smaller size.",
@@ -55,6 +82,47 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Nav bar pin limit",
+      "description": "Lets you pin more apps to the car's nav bar. Gearslip allows 3.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.seb3thehacker.gearslip",
+          "name": "Gearslip",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1F1F1F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.4.0-alpha",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "pinLimit",
+          "title": "Pinned apps",
+          "description": "How many apps you can pin to the nav bar.",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 5,
+          "values": {
+            "4": 4,
+            "5": 5,
+            "6": 6
+          }
+        }
+      ]
     },
     {
       "name": "Waze pinch to zoom",

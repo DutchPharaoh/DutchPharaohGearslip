@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.1** (`main`) · **3 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0** (`main`) · **5 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,8 +10,10 @@
 
 | Patch | Details |
 |---|---|
+| **24-hour arrival time** | Shows the arrival time of navigation apps as a 24-hour clock (21:03) instead of 9:03 p.m. |
 | **High resolution video** | Uses the car's sharpest video format, up to 1920x1080, on cars whose touchscreen reports a smaller size. |
 | **Keep music player entries** | Shows only the music player when an app also provides a car Settings service, including YT Music Morphe. |
+| **Nav bar pin limit** | Lets you pin more apps to the car's nav bar. Gearslip allows 3.<br><sub>Options: Pinned apps</sub> |
 | **Waze pinch to zoom** | Lets you zoom the Waze map by pinching, as in Android Auto. Gearslip sends only the zoom, not the scroll, to Waze while you pinch. |
 
 ---
