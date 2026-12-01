@@ -4,7 +4,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Rearranges Waze's map buttons in Gearslip so they don't cover Waze's own trip bar
@@ -16,6 +18,8 @@ import java.util.List;
  *   <li>The pan button is dropped. Dragging the map still works.</li>
  *   <li>The remaining map buttons (zoom, and while zooming: zoom in, zoom out, re-centre)
  *       move to the bottom of the right edge.</li>
+ *   <li>With the "Waze hide sound button" patch: the sound button goes, and its place at the
+ *       right end of the top row stays empty, so the trip bar can start in that corner.</li>
  * </ul>
  *
  * Other apps are left as they are. Gearslip's model classes are reached by reflection,
@@ -32,7 +36,14 @@ public final class WazeMapControlsPatch {
     /** androidx.car.app.model.Action.FLAG_PRIMARY */
     private static final int FLAG_PRIMARY = 1;
 
+    /** Gearslip's ICON_BUTTON_SIZE (54 dp) plus the 8 dp between the buttons of a row. */
+    private static final float BUTTON_SLOT_DP = 54f + 8f;
+
     private static boolean waze;
+    private static boolean hideSound;
+
+    /** Icon resource id to whether it is one of Waze's sound icons. */
+    private static final Map<Integer, Boolean> SOUND_ICONS = new HashMap<>();
 
     private static Constructor<?> stripBuilder;
     private static Method addAction;
@@ -40,6 +51,7 @@ public final class WazeMapControlsPatch {
     private static Object fillMaxHeight;
     private static Method then;
     private static Object spaceBetween;
+    private static Method padding;
 
     private WazeMapControlsPatch() {
     }
@@ -59,23 +71,95 @@ public final class WazeMapControlsPatch {
         }
     }
 
+    /** Called by the "Waze hide sound button" patch. */
+    public static void enableHideSound() {
+        hideSound = true;
+    }
+
     /**
-     * @return The top row with Waze's report button in front, or {@code top}.
+     * @return The top row with Waze's report button in front and, with "Waze hide sound button",
+     * without the sound button; or {@code top}.
      */
     public static Object top(Object top, Object map) {
-        if (!waze || map == null) return top;
+        if (!waze) return top;
         try {
-            List<Object> primary = new ArrayList<>();
-            for (Object action : actions(map)) {
-                if (type(action) != TYPE_PAN && (flags(action) & FLAG_PRIMARY) != 0) primary.add(action);
+            boolean changed = false;
+            List<Object> row = new ArrayList<>();
+            if (map != null) {
+                for (Object action : actions(map)) {
+                    if (type(action) != TYPE_PAN && (flags(action) & FLAG_PRIMARY) != 0) {
+                        row.add(action);
+                        changed = true;
+                    }
+                }
             }
-            if (primary.isEmpty()) return top;
-
-            List<Object> row = new ArrayList<>(primary);
-            if (top != null) row.addAll(actions(top));
-            return strip(row);
+            if (top != null) {
+                for (Object action : actions(top)) {
+                    if (hideSound && isSound(action)) {
+                        changed = true;
+                        continue;
+                    }
+                    row.add(action);
+                }
+            }
+            if (!changed) return top;
+            return row.isEmpty() ? null : strip(row);
         } catch (Throwable t) {
             return top;
+        }
+    }
+
+    /**
+     * @return The top row's modifier, with the sound button's place kept free at its right end
+     * for Waze with "Waze hide sound button", so the other buttons stay where they were.
+     */
+    public static Object topRowModifier(Object modifier) {
+        if (!waze || !hideSound || modifier == null) return modifier;
+        try {
+            if (padding == null) {
+                Class<?> modifierClass = Class.forName("androidx.compose.ui.Modifier");
+                padding = Class.forName("androidx.compose.foundation.layout.OffsetKt").getMethod(
+                        "padding-qDBjuR0", modifierClass, float.class, float.class, float.class, float.class);
+            }
+            return padding.invoke(null, modifier, 0f, 0f, BUTTON_SLOT_DP, 0f);
+        } catch (Throwable t) {
+            return modifier;
+        }
+    }
+
+    /** Whether the action shows one of Waze's sound icons (on, off, alerts only). */
+    private static boolean isSound(Object action) {
+        try {
+            Object carIcon = action.getClass().getMethod("getIcon").invoke(action);
+            if (carIcon == null) return false;
+            Object icon = carIcon.getClass().getMethod("getIcon").invoke(carIcon);
+            if (icon == null) return false;
+            int resId = ((Number) icon.getClass().getMethod("getResId").invoke(icon)).intValue();
+
+            synchronized (SOUND_ICONS) {
+                Boolean known = SOUND_ICONS.get(resId);
+                if (known != null) return known;
+            }
+
+            String resPackage = (String) icon.getClass().getMethod("getResPackage").invoke(icon);
+            if (resPackage == null) resPackage = WAZE_PACKAGE;
+            Object application = Class.forName("android.app.ActivityThread")
+                    .getMethod("currentApplication").invoke(null);
+            Object packageManager = application.getClass().getMethod("getPackageManager").invoke(application);
+            Object resources = packageManager.getClass()
+                    .getMethod("getResourcesForApplication", String.class).invoke(packageManager, resPackage);
+            String name = (String) resources.getClass()
+                    .getMethod("getResourceEntryName", int.class).invoke(resources, resId);
+
+            // Waze 5.27: car_lib_icon_outline_sound_on/off/alerts_only_24px.
+            boolean sound = name != null && name.contains("sound");
+            synchronized (SOUND_ICONS) {
+                SOUND_ICONS.put(resId, sound);
+            }
+            return sound;
+        } catch (Throwable t) {
+            // Not a resource icon, or its name can't be read: keep the button.
+            return false;
         }
     }
 
