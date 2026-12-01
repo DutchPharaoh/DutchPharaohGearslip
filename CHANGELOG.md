@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.5.0...v1.6.0) (2026-12-01)
+
+### ✨ New Features
+
+* Notifications button in the nav bar ([8ba2505](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/8ba2505656eca21669749eac018e0d86ab3dea5c))
+
 ## [1.5.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.4.1...v1.5.0) (2026-12-01)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **7 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0** (`main`) · **8 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -14,6 +14,7 @@
 | **High resolution video** | Uses the car's sharpest video format, up to 1920x1080, on cars whose touchscreen reports a smaller size. |
 | **Keep music player entries** | Shows only the music player when an app also provides a car Settings service, including YT Music Morphe. |
 | **Nav bar pin limit** | Lets you pin more apps to the car's nav bar. Gearslip allows 3.<br><sub>Options: Pinned apps</sub> |
+| **Notifications button** | Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications. The dashboard stays as it is. |
 | **Waze hide sound button** | Removes Waze's sound button from the top row. Its place stays free, so the other buttons don't move and Waze's trip bar can start in the top-right corner. |
 | **Waze map buttons** | Keeps Waze's trip bar on the right edge clear: the report button moves next to search, the zoom button to the bottom right, and the pan button is removed. |
 | **Waze pinch to zoom** | Lets you zoom the Waze map by pinching, as in Android Auto. Gearslip sends only the zoom, not the scroll, to Waze while you pinch. |
