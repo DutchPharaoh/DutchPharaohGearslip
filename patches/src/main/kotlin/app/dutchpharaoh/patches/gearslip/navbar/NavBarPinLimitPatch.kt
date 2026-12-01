@@ -39,6 +39,28 @@ internal object PinLimitCheckFingerprint : Fingerprint(
 )
 
 /**
+ * Pinning an app: `if (pinned.size() < 3) pinned + app`. Past the limit the tap is ignored.
+ */
+internal object PinToggleFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            definingClass = "Lapp/seb3thehacker/gearslip/car/CarSettings;",
+            name = "pinnedFlow",
+            opcode = Opcode.SGET_OBJECT,
+        ),
+        methodCall(
+            definingClass = "Ljava/util/Set;",
+            name = "size",
+        ),
+        literal(DEFAULT_PIN_LIMIT, location = MatchAfterWithin(3)),
+        methodCall(
+            definingClass = "Lkotlin/collections/SetsKt;",
+            name = "plus",
+        ),
+    ),
+)
+
+/**
  * The "Nav bar is full (3 pinned)" message: `stringResource(navapps_full, 3)`.
  */
 internal object PinLimitMessageFingerprint : Fingerprint(
@@ -73,7 +95,7 @@ val navBarPinLimitPatch = patch(
     execute {
         val limit = pinLimit!!
 
-        listOf(PinLimitCheckFingerprint, PinLimitMessageFingerprint).forEach { fingerprint ->
+        listOf(PinLimitCheckFingerprint, PinToggleFingerprint, PinLimitMessageFingerprint).forEach { fingerprint ->
             val match = fingerprint.instructionMatches.first { it.instruction.opcode == Opcode.CONST_4 }
             val register = match.getInstruction<OneRegisterInstruction>().registerA
 
