@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.1.0...v1.2.0) (2026-12-01)
+
+### ✨ New Features
+
+* High resolution video for Gearslip ([1475c58](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/1475c58a8e4a40ad799e1dac7573eb5067e59f39))
+
 ## [1.1.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.0.0...v1.1.0) (2026-11-30)
 
 ### ✨ New Features
