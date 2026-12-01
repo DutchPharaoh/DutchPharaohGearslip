@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.0...v1.7.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Show the Notifications title once on the Notifications screen ([9043b2d](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/9043b2dfb20a2e06e2ccaa0faecfea9119f0a679))
+
 ## [1.7.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.6.0...v1.7.0) (2026-12-01)
 
 ### ✨ New Features
