@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T21:41:10",
-  "description": "## [1.4.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.3.0...v1.4.0) (2026-12-01)\n\n### ✨ New Features\n\n* Waze map buttons clear of the trip bar ([fce1242](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/fce124250b0e010152aa762f55c326372c889f88))",
-  "download_url": "https://github.com/DutchPharaoh/DutchPharaohGearslip/releases/download/v1.4.0/patches-1.4.0.mpp",
+  "created_at": "2026-12-01T21:51:53",
+  "description": "## [1.4.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.4.0...v1.4.1) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* Raise the pin limit where the app is actually pinned ([e57bdc2](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/e57bdc2d8d2093537302bfe89a70de82b5e3175d))",
+  "download_url": "https://github.com/DutchPharaoh/DutchPharaohGearslip/releases/download/v1.4.1/patches-1.4.1.mpp",
   "signature_download_url": "",
-  "version": "1.4.0"
+  "version": "1.4.1"
 }
