@@ -6,6 +6,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -50,6 +52,22 @@ internal object DashboardFingerprint : Fingerprint(
         methodCall(definingClass = "$CAR/CarAlertsKt;", name = "WeatherCard"),
         methodCall(definingClass = "$CAR/CarAlertsKt;", name = "AgendaCard"),
         methodCall(definingClass = "$CAR/WebAppKt;", name = "NotificationsSection"),
+    ),
+)
+
+/** Gearslip 0.4.0-alpha string resource notif_title ("Notifications", "Meldingen"). */
+private const val NOTIF_TITLE_STRING_ID = 0x7f10033d
+
+/**
+ * `WebAppKt.NotificationsSection(changed, composer)`: the label "Notifications" above the list,
+ * with "Clear all" beside it.
+ */
+internal object NotificationsSectionTitleFingerprint : Fingerprint(
+    definingClass = "$CAR/WebAppKt;",
+    name = "NotificationsSection",
+    filters = listOf(
+        literal(NOTIF_TITLE_STRING_ID),
+        methodCall(name = "stringResource", location = MatchAfterWithin(2)),
     ),
 )
 
@@ -99,6 +117,21 @@ val notificationsButtonPatch = patch(
                         "$EXTENSION_CLASS->bellButton(Ljava/lang/Object;Ljava/lang/Object;)V",
                 )
             }
+        }
+
+        // 3. On the Notifications screen, drop the list's "Notifications" label: the screen's
+        //    title says it already. "Clear all" stays.
+        NotificationsSectionTitleFingerprint.let { fingerprint ->
+            val stringMatch = fingerprint.instructionMatches.last()
+            val moveResultIndex = stringMatch.index + 1
+            val titleRegister = fingerprint.method.getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+            fingerprint.method.addInstructions(
+                moveResultIndex + 1,
+                """
+                    invoke-static { v$titleRegister }, $EXTENSION_CLASS->sectionTitle(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object v$titleRegister
+                """,
+            )
         }
 
         // 2. The dashboard: on the Notifications screen, a "Notifications" title and no weather or agenda.

@@ -167,6 +167,14 @@ public final class NotificationsButtonPatch {
         return !notificationsOnly;
     }
 
+    /**
+     * @return No label above the notification list on the Notifications screen (the screen's own
+     * title already says "Notifications"), else {@code title}.
+     */
+    public static String sectionTitle(String title) {
+        return notificationsOnly ? "" : title;
+    }
+
     /** @return The dashboard's title: "Notifications" on the Notifications screen, else {@code res}. */
     public static int dashboardTitle(int res) {
         if (!notificationsOnly) return res;
