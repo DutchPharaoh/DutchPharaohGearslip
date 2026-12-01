@@ -189,6 +189,24 @@ public final class NotificationsButtonPatch {
     }
 
     /** @return Whether the dashboard shows its weather and agenda cards. */
+    /**
+     * The clock chip's selected state: Gearslip lights it on the dashboard and on the
+     * Notifications screen. The Notifications screen now has the bell, so the clock stays dark there.
+     */
+    public static boolean clockSelected(boolean selected, Object navigator) {
+        try {
+            Class<?> screen = notificationsScreenClass;
+            if (screen == null) {
+                screen = Class.forName(CAR + "CarScreen$Notifications");
+                notificationsScreenClass = screen;
+            }
+            Object current = navigator.getClass().getMethod("getCurrent").invoke(navigator);
+            if (screen.isInstance(current)) return false;
+        } catch (Throwable ignored) {
+        }
+        return selected;
+    }
+
     public static boolean showDashboardCards() {
         return !notificationsOnly;
     }

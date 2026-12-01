@@ -111,6 +111,16 @@ val notificationsButtonPatch = patch(
                     }
                 } ?: throw PatchException("Clock chip navigator not found")
 
+                // The clock chip stays dark on the Notifications screen: that one is the bell's now.
+                val selectedRegister = chip.registerC
+                addInstructions(
+                    chipMatch.index,
+                    """
+                        invoke-static { v$selectedRegister, v$navigatorRegister }, $EXTENSION_CLASS->clockSelected(ZLjava/lang/Object;)Z
+                        move-result v$selectedRegister
+                    """,
+                )
+
                 addInstruction(
                     chipMatch.index,
                     "invoke-static { v$navigatorRegister, v$composerRegister }, " +
