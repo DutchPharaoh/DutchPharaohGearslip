@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "patches": [
     {
       "name": "24-hour arrival time",
@@ -126,7 +126,7 @@
     },
     {
       "name": "Notifications button",
-      "description": "Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications. The dashboard stays as it is.",
+      "description": "Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications and lights up while there are unread ones. The dashboard stays as it is.",
       "default": true,
       "category": null,
       "compatiblePackages": [

@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.6.0...v1.7.0) (2026-12-01)
+
+### ✨ New Features
+
+* Light the notifications bell for unread notifications ([100fbee](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/100fbee16c4e65c0dc8492e3ab83f3120bbf9b50))
+
 ## [1.6.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.5.0...v1.6.0) (2026-12-01)
 
 ### ✨ New Features
