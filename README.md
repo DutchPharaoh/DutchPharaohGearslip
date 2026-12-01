@@ -28,6 +28,7 @@ A patched APK has a different signature, so it cannot update an official install
 
 | Patch | What it does |
 | --- | --- |
+| **High resolution video** | On cars whose touchscreen reports a smaller size than their best video format, such as the 2025 Hyundai Kona (touch 800x480, video up to 1920x1080), Gearslip picks the 800x480 format and the car upscales it. This patch picks the largest offered format up to 1920x1080 and scales every touch to match, as Android Auto does. A resolution set in `vehicles.json` still wins. Set **Screen size** to **From the car**. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 
 ## Status of JohninNL's Gearslip-related patches
