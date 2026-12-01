@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.4.1...v1.5.0) (2026-12-01)
+
+### ✨ New Features
+
+* Waze hide sound button ([5f25de7](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/5f25de7926ab3cb1adc03fff0a964888b02dfd99))
+
 ## [1.4.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.4.0...v1.4.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
