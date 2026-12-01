@@ -33,6 +33,7 @@ A patched APK has a different signature, so it cannot update an official install
 | **24-hour arrival time** | Shows the arrival time of navigation apps as 21:03 instead of 9:03 p.m. |
 | **Waze map buttons** | Keeps Waze's trip bar on the right edge of the map clear. For Waze only, the report button moves to the front of the top row (left of search), the zoom button moves to the bottom right, and the pan button is removed. Dragging the map still works. |
 | **Waze hide sound button** | Removes Waze's sound button from the top row. Its place stays free, so the other buttons don't move and the De-Waze alerts bar can start in the top-right corner. |
+| **Notifications button** | Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications. The dashboard (weather, agenda, notifications) stays as it is. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 
 ## Status of JohninNL's Gearslip-related patches
