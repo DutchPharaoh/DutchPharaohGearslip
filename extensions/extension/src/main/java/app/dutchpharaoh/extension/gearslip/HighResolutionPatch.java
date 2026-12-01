@@ -1,6 +1,5 @@
 package app.dutchpharaoh.extension.gearslip;
 
-import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
@@ -12,8 +11,8 @@ import java.util.List;
  * touchscreen reports 800x480 it picks the 800x480 video format, even when the car also
  * offers 1920x1080. The car then upscales that small picture, which looks pixelated.
  *
- * With this patch Gearslip picks the largest offered format (up to 1920x1080) and scales each
- * touch from the touchscreen's size to the video frame, as Android Auto does.
+ * With this patch Gearslip picks the largest offered format (up to 1920x1080). The Kona sends
+ * touches in the coordinates of the chosen format, so they need no scaling.
  *
  * Called from bytecode added by the "High resolution video" patch.
  */
@@ -75,55 +74,6 @@ public final class HighResolutionPatch {
         } catch (Throwable t) {
             return current;
         }
-    }
-
-    /**
-     * Scales the points of a parsed touch from the touchscreen's size to the video frame.
-     *
-     * @param touch     Gearslip's InputProtocol.Touch, with the offset already added.
-     * @param pixelSize kotlin.Pair of the video frame width and height.
-     * @param left      The x offset Gearslip added to each point.
-     * @param top       The y offset Gearslip added to each point.
-     */
-    @SuppressWarnings("unchecked")
-    public static void scaleTouch(Object touch, Object pixelSize, int left, int top) {
-        int tw = touchWidth;
-        int th = touchHeight;
-        if (touch == null || pixelSize == null || tw <= 0 || th <= 0) return;
-
-        try {
-            int frameWidth = ((Number) field(pixelSize, "first")).intValue();
-            int frameHeight = ((Number) field(pixelSize, "second")).intValue();
-            if (frameWidth <= 0 || frameHeight <= 0) return;
-
-            // Same size: keep Gearslip's own handling.
-            if (frameWidth == tw && frameHeight == th) return;
-
-            List<Object> points = (List<Object>) field(touch, "points");
-            if (points == null) return;
-
-            for (int i = 0; i < points.size(); i++) {
-                Object point = points.get(i);
-                float x = ((Number) field(point, "x")).floatValue() - left;
-                float y = ((Number) field(point, "y")).floatValue() - top;
-                int id = ((Number) field(point, "id")).intValue();
-
-                float scaledX = clamp(x * frameWidth / tw, frameWidth - 1);
-                float scaledY = clamp(y * frameHeight / th, frameHeight - 1);
-
-                Constructor<?> constructor = point.getClass()
-                        .getDeclaredConstructor(float.class, float.class, int.class);
-                constructor.setAccessible(true);
-                points.set(i, constructor.newInstance(scaledX, scaledY, id));
-            }
-        } catch (Throwable ignored) {
-            // Leave the touch as Gearslip parsed it.
-        }
-    }
-
-    private static float clamp(float value, int max) {
-        if (value < 0) return 0;
-        return Math.min(value, max);
     }
 
     private static Object field(Object instance, String name) throws ReflectiveOperationException {
