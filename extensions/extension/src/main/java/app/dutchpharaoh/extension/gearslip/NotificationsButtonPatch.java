@@ -6,7 +6,8 @@ import java.lang.reflect.Proxy;
 
 /**
  * A bell button in the car's nav bar, left of the clock, that opens a screen with only the
- * phone's notifications. The dashboard (weather, agenda, notifications) stays as it is.
+ * phone's notifications. It lights up while there are unread notifications. The dashboard
+ * (weather, agenda, notifications) stays as it is.
  *
  * Gearslip 0.4.0-alpha still has a Notifications screen, but nothing opens it any more, and
  * without a reply target it shows the dashboard. This reuses it: the bell opens it, and while it
@@ -36,6 +37,14 @@ public final class NotificationsButtonPatch {
     private static Constructor<?> notificationsScreen;
     private static Class<?> function0;
     private static Class<?> notificationsScreenClass;
+    private static Method collectAsState;
+    private static Method stateValue;
+    private static Object unreadFlow;
+    private static Method spacer;
+    private static Object gap;
+
+    /** Space between the bell and the clock, in dp. */
+    private static final float GAP_DP = 8f;
 
     private NotificationsButtonPatch() {
     }
@@ -76,12 +85,32 @@ public final class NotificationsButtonPatch {
                 push = navigator.getClass().getMethod("push", carScreen, String.class, int.class);
                 getCurrent = navigator.getClass().getMethod("getCurrent");
                 bellIcon = Class.forName("kotlin.time.DurationKt").getMethod("getNotifications");
+                collectAsState = Class.forName("androidx.compose.runtime.Updater").getMethod("collectAsState",
+                        Class.forName("kotlinx.coroutines.flow.StateFlow"), gapComposer, int.class);
+                stateValue = Class.forName("androidx.compose.runtime.State").getMethod("getValue");
+                unreadFlow = Class.forName("app.seb3thehacker.gearslip.notify.CarNotifications")
+                        .getField("unread").get(null);
+
+                Class<?> modifier = Class.forName("androidx.compose.ui.Modifier");
+                Object companion = Class.forName("androidx.compose.ui.Modifier$Companion")
+                        .getField("$$INSTANCE").get(null);
+                gap = Class.forName("androidx.compose.foundation.layout.SizeKt")
+                        .getMethod("width-3ABfNKs", modifier, float.class).invoke(null, companion, GAP_DP);
+                spacer = Class.forName("androidx.compose.foundation.layout.OffsetKt")
+                        .getMethod("Spacer", gapComposer, modifier);
+
                 navItem = Class.forName(CAR + "CarNavBarKt").getMethod(
                         "NavItem", imageVector, boolean.class, function0, gapComposer, int.class);
             }
 
             Object icon = bellIcon.invoke(null);
-            boolean selected = notificationsScreenClass.isInstance(getCurrent.invoke(navigator));
+
+            // Lit while there are unread notifications (Gearslip clears the count once the
+            // notifications have been on screen) and while the Notifications screen is open.
+            // Reading the state here recomposes the nav bar when the count changes.
+            Object unread = stateValue.invoke(collectAsState.invoke(null, unreadFlow, composer, 0));
+            boolean hasUnread = unread instanceof Number && ((Number) unread).intValue() > 0;
+            boolean selected = hasUnread || notificationsScreenClass.isInstance(getCurrent.invoke(navigator));
             Object onClick = Proxy.newProxyInstance(
                     function0.getClassLoader(),
                     new Class<?>[]{function0},
@@ -103,6 +132,7 @@ public final class NotificationsButtonPatch {
                     });
 
             navItem.invoke(null, icon, selected, onClick, composer, 0);
+            spacer.invoke(null, composer, gap);
         } catch (Throwable ignored) {
             // Leave the bell out.
         }

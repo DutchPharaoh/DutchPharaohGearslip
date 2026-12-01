@@ -61,7 +61,7 @@ internal object DashboardFingerprint : Fingerprint(
 val notificationsButtonPatch = patch(
     name = "Notifications button",
     description = "Adds a bell to the car's nav bar, left of the clock, that opens a screen with only " +
-        "the phone's notifications. The dashboard stays as it is.",
+        "the phone's notifications and lights up while there are unread ones. The dashboard stays as it is.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GEARSLIP)
