@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "patches": [
     {
       "name": "High resolution video",
-      "description": "Uses the car's sharpest video format, up to 1920x1080, on cars whose touchscreen reports a smaller size, and scales touches to match.",
+      "description": "Uses the car's sharpest video format, up to 1920x1080, on cars whose touchscreen reports a smaller size.",
       "default": true,
       "category": null,
       "compatiblePackages": [

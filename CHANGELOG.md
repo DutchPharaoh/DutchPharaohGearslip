@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.2.0...v1.2.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Keep Gearslip's own touch handling with high resolution video ([ca8a758](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/ca8a7584dc23d9ef92df11cf6390d7c493ede66e))
+
 ## [1.2.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.1.0...v1.2.0) (2026-12-01)
 
 ### ✨ New Features
