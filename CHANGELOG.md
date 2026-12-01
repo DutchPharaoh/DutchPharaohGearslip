@@ -1,3 +1,9 @@
+## [1.7.2](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.1...v1.7.2) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Light the bell from the notification history ([0baaa67](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/0baaa67ee26ad27801692bdbbf1bad81a66cc1de))
+
 ## [1.7.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.0...v1.7.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
