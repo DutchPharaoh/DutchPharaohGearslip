@@ -1,3 +1,9 @@
+## [1.7.3](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.2...v1.7.3) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Keep the clock chip dark on the Notifications screen ([4eeba33](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/4eeba3383a4754d587b4cef924372f865e09667e))
+
 ## [1.7.2](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.1...v1.7.2) (2026-12-01)
 
 ### 🐛 Bug Fixes
