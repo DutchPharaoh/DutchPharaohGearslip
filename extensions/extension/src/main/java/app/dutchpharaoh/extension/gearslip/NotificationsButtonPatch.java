@@ -6,7 +6,8 @@ import java.lang.reflect.Proxy;
 
 /**
  * A bell button in the car's nav bar, left of the clock, that opens a screen with only the
- * phone's notifications. It lights up while there are unread notifications. The dashboard
+ * phone's notifications. It lights up when a notification came in since the notifications were
+ * last on screen. The dashboard
  * (weather, agenda, notifications) stays as it is.
  *
  * Gearslip 0.4.0-alpha still has a Notifications screen, but nothing opens it any more, and
@@ -39,7 +40,11 @@ public final class NotificationsButtonPatch {
     private static Class<?> notificationsScreenClass;
     private static Method collectAsState;
     private static Method stateValue;
-    private static Object unreadFlow;
+    private static Object historyFlow;
+    private static Class<?> dashboardScreenClass;
+
+    /** postedAt of the newest notification that was on screen; newer ones light the bell. */
+    private static volatile long seenPostedAt;
     private static Method spacer;
     private static Object gap;
 
@@ -88,8 +93,9 @@ public final class NotificationsButtonPatch {
                 collectAsState = Class.forName("androidx.compose.runtime.Updater").getMethod("collectAsState",
                         Class.forName("kotlinx.coroutines.flow.StateFlow"), gapComposer, int.class);
                 stateValue = Class.forName("androidx.compose.runtime.State").getMethod("getValue");
-                unreadFlow = Class.forName("app.seb3thehacker.gearslip.notify.CarNotifications")
-                        .getField("unread").get(null);
+                historyFlow = Class.forName("app.seb3thehacker.gearslip.notify.CarNotifications")
+                        .getField("history").get(null);
+                dashboardScreenClass = Class.forName(CAR + "CarScreen$Dashboard");
 
                 Class<?> modifier = Class.forName("androidx.compose.ui.Modifier");
                 Object companion = Class.forName("androidx.compose.ui.Modifier$Companion")
@@ -105,12 +111,18 @@ public final class NotificationsButtonPatch {
 
             Object icon = bellIcon.invoke(null);
 
-            // Lit while there are unread notifications (Gearslip clears the count once the
-            // notifications have been on screen) and while the Notifications screen is open.
-            // Reading the state here recomposes the nav bar when the count changes.
-            Object unread = stateValue.invoke(collectAsState.invoke(null, unreadFlow, composer, 0));
-            boolean hasUnread = unread instanceof Number && ((Number) unread).intValue() > 0;
-            boolean selected = hasUnread || notificationsScreenClass.isInstance(getCurrent.invoke(navigator));
+            // Lit while a notification came in after the notifications were last on screen
+            // (the Notifications screen or the dashboard), and while the Notifications screen is
+            // open. Gearslip 0.4 never raises its own unread count, so this follows the
+            // notification history instead. Reading the state recomposes the nav bar when a
+            // notification comes in.
+            Object history = stateValue.invoke(collectAsState.invoke(null, historyFlow, composer, 0));
+            long newest = newestPostedAt(history);
+            Object current = getCurrent.invoke(navigator);
+            boolean onNotifications = notificationsScreenClass.isInstance(current);
+            if (onNotifications || dashboardScreenClass.isInstance(current)) seenPostedAt = newest;
+            boolean selected = onNotifications || newest > seenPostedAt;
+
             Object onClick = Proxy.newProxyInstance(
                     function0.getClassLoader(),
                     new Class<?>[]{function0},
@@ -136,6 +148,20 @@ public final class NotificationsButtonPatch {
         } catch (Throwable ignored) {
             // Leave the bell out.
         }
+    }
+
+    /** @return postedAt of the newest notification in Gearslip's history, or 0. */
+    private static long newestPostedAt(Object history) {
+        long newest = 0;
+        if (!(history instanceof Iterable)) return newest;
+        for (Object notification : (Iterable<?>) history) {
+            try {
+                long postedAt = notification.getClass().getField("postedAt").getLong(notification);
+                if (postedAt > newest) newest = postedAt;
+            } catch (Throwable ignored) {
+            }
+        }
+        return newest;
     }
 
     /**
