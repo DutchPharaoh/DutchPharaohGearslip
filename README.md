@@ -34,6 +34,7 @@ A patched APK has a different signature, so it cannot update an official install
 | **Waze map buttons** | Keeps Waze's trip bar on the right edge of the map clear. For Waze only, the report button moves to the front of the top row (left of search), the zoom button moves to the bottom right, and the pan button is removed. Dragging the map still works. |
 | **Waze hide sound button** | Removes Waze's sound button from the top row. Its place stays free, so the other buttons don't move and the De-Waze alerts bar can start in the top-right corner. |
 | **Notifications button** | Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications. It lights up when a notification comes in, until the notifications have been on screen (here or on the dashboard). The dashboard (weather, agenda, notifications) stays as it is. |
+| **Audio with a locked phone** | With audio through Gearslip, the car stays silent when the phone is still locked as it connects: Android's audio consent never reaches Gearslip behind the lock screen. Gearslip now shows over the lock screen only for that moment, then steps aside to the lock screen again. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 
 ## Status of JohninNL's Gearslip-related patches
