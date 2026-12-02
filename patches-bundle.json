@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T23:13:41",
-  "description": "## [1.7.3](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.2...v1.7.3) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* Keep the clock chip dark on the Notifications screen ([4eeba33](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/4eeba3383a4754d587b4cef924372f865e09667e))",
-  "download_url": "https://github.com/DutchPharaoh/DutchPharaohGearslip/releases/download/v1.7.3/patches-1.7.3.mpp",
+  "created_at": "2026-12-02T19:19:37",
+  "description": "## [1.8.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.3...v1.8.0) (2026-12-02)\n\n### ✨ New Features\n\n* Start the car audio with a locked phone ([3b77bce](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/3b77bceaaf48698dabfd4040725f7ba9f9547b1d))",
+  "download_url": "https://github.com/DutchPharaoh/DutchPharaohGearslip/releases/download/v1.8.0/patches-1.8.0.mpp",
   "signature_download_url": "",
-  "version": "1.7.3"
+  "version": "1.8.0"
 }
