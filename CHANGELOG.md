@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.3...v1.8.0) (2026-12-02)
+
+### ✨ New Features
+
+* Start the car audio with a locked phone ([3b77bce](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/3b77bceaaf48698dabfd4040725f7ba9f9547b1d))
+
 ## [1.7.3](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.2...v1.7.3) (2026-12-01)
 
 ### 🐛 Bug Fixes
