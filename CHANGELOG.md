@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.8.0...v1.9.0) (2026-12-03)
+
+### ✨ New Features
+
+* Show the app's lanes image instead of the lane list ([389aac3](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/389aac3e7c46df9263ae06b6b865dc92667195dc))
+
 ## [1.8.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.7.3...v1.8.0) (2026-12-02)
 
 ### ✨ New Features
