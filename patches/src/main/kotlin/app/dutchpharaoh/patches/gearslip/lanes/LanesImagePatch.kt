@@ -21,6 +21,7 @@ private const val CAR_ICON = "Landroidx/car/app/model/CarIcon;"
 /** The maneuver header: draws the lanes itself, and the app's lanes image only without lanes. */
 internal object ManeuverHeaderFingerprint : Fingerprint(
     filters = listOf(
+        methodCall(definingClass = "Landroidx/car/app/navigation/model/Maneuver;", name = "getIcon"),
         methodCall(definingClass = STEP, name = "getLanes"),
         methodCall(definingClass = STEP, name = "getLanesImage"),
     ),
