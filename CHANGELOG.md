@@ -1,3 +1,9 @@
+## [1.10.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.0...v1.10.1) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* Log the maneuver data navigation apps send, to diagnose missing arrows ([30b800a](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/30b800a1d76749ac13115866df6fa7a8bd1a0e54))
+
 ## [1.10.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.9.0...v1.10.0) (2026-12-03)
 
 ### ✨ New Features
