@@ -1,3 +1,9 @@
+## [1.10.3](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.2...v1.10.3) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* Match Gearslip's maneuver header, not the RoutingInfo builder ([f52861e](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/f52861eb7922314e04a70292d2d9ad12e7df7257))
+
 ## [1.10.2](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.1...v1.10.2) (2026-12-03)
 
 ### 🐛 Bug Fixes
