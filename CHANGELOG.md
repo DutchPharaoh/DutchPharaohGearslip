@@ -1,3 +1,9 @@
+## [1.10.2](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.1...v1.10.2) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* Keep the maneuver arrow when Waze switches to its lanes image ([e563681](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/e563681166c789dfb071d8d77f6cdf05c026edb7))
+
 ## [1.10.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.0...v1.10.1) (2026-12-03)
 
 ### 🐛 Bug Fixes
