@@ -2,17 +2,21 @@ package app.dutchpharaoh.patches.gearslip.lanes
 
 import app.dutchpharaoh.patches.shared.Constants.COMPATIBILITY_GEARSLIP
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS = "Lapp/dutchpharaoh/extension/gearslip/LanesImagePatch;"
 private const val STEP = "Landroidx/car/app/navigation/model/Step;"
+private const val MANEUVER = "Landroidx/car/app/navigation/model/Maneuver;"
+private const val CAR_ICON = "Landroidx/car/app/model/CarIcon;"
 
 /** The maneuver header: draws the lanes itself, and the app's lanes image only without lanes. */
 internal object ManeuverHeaderFingerprint : Fingerprint(
@@ -58,6 +62,23 @@ val lanesImagePatch = patch(
                     "invoke-static { v$step }, $EXTENSION_CLASS->lanes(Ljava/lang/Object;)Ljava/util/List;",
                 )
             }
+        }
+
+        // Waze drops the maneuver icon once its lanes image starts: keep the arrow of that maneuver.
+        ManeuverHeaderFingerprint.method.let { method ->
+            val (index, instruction) = method.instructions.withIndex().first { (_, instruction) ->
+                instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                    ((instruction as ReferenceInstruction).reference as? MethodReference)?.let {
+                        it.definingClass == MANEUVER && it.name == "getIcon"
+                    } == true
+            }
+            val maneuver = (instruction as FiveRegisterInstruction).registerC
+            val result = (method.instructions.elementAt(index + 1) as OneRegisterInstruction).registerA
+            method.replaceInstruction(
+                index,
+                "invoke-static { v$maneuver }, $EXTENSION_CLASS->maneuverIcon(Ljava/lang/Object;)Ljava/lang/Object;",
+            )
+            method.addInstruction(index + 2, "check-cast v$result, $CAR_ICON")
         }
     }
 }
