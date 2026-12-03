@@ -36,6 +36,7 @@ A patched APK has a different signature, so it cannot update an official install
 | **Notifications button** | Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications. It lights up when a notification comes in, until the notifications have been on screen (here or on the dashboard). The dashboard (weather, agenda, notifications) stays as it is. |
 | **Audio with a locked phone** | With audio through Gearslip, the car stays silent when the phone is still locked as it connects: Android's audio consent never reaches Gearslip behind the lock screen. Gearslip now shows over the lock screen only for that moment, then steps aside to the lock screen again. |
 | **Lanes image** | Shows the lanes image a navigation app sends (as Android Auto does) instead of Gearslip's own drawing of the lane list. Waze puts one placeholder lane, a right arrow, in that list at every turn; the real lanes are only in the image. |
+| **No route auto-start** | Removes the 5-second countdown on the Go button of a route preview (alternative routes in Waze), so the route only starts when you tap Go, as in Android Auto. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 
 ## Status of JohninNL's Gearslip-related patches
