@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "patches": [
     {
       "name": "24-hour arrival time",
@@ -177,6 +177,33 @@
           }
         }
       ]
+    },
+    {
+      "name": "No route auto-start",
+      "description": "Removes the 5-second countdown on the Go button of a route preview (alternative routes in Waze), so the route only starts when you tap Go, as in Android Auto.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.seb3thehacker.gearslip",
+          "name": "Gearslip",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1F1F1F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.4.0-alpha",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Notifications button",

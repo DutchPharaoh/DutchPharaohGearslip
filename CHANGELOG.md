@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.9.0...v1.10.0) (2026-12-03)
+
+### ✨ New Features
+
+* Remove the route preview auto-start countdown ([a7abb46](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/a7abb46334114164722717ff73761b90799df1bd))
+
 ## [1.9.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.8.0...v1.9.0) (2026-12-03)
 
 ### ✨ New Features

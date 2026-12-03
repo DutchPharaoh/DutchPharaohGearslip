@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.9.0** (`main`) · **10 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0** (`main`) · **11 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -16,6 +16,7 @@
 | **Keep music player entries** | Shows only the music player when an app also provides a car Settings service, including YT Music Morphe. |
 | **Lanes image** | Shows the lanes image a navigation app sends, as Android Auto does, instead of Gearslip's own drawing of the lane list. Waze sends a single placeholder lane (a right arrow) in that list, and the real lanes only in the image. |
 | **Nav bar pin limit** | Lets you pin more apps to the car's nav bar. Gearslip allows 3.<br><sub>Options: Pinned apps</sub> |
+| **No route auto-start** | Removes the 5-second countdown on the Go button of a route preview (alternative routes in Waze), so the route only starts when you tap Go, as in Android Auto. |
 | **Notifications button** | Adds a bell to the car's nav bar, left of the clock, that opens a screen with only the phone's notifications and lights up when a new one comes in. The dashboard stays as it is. |
 | **Waze hide sound button** | Removes Waze's sound button from the top row. Its place stays free, so the other buttons don't move and Waze's trip bar can start in the top-right corner. |
 | **Waze map buttons** | Keeps Waze's trip bar on the right edge clear: the report button moves next to search, the zoom button to the bottom right, and the pan button is removed. |
