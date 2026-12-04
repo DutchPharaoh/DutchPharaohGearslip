@@ -1,3 +1,9 @@
+## [1.10.4](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.3...v1.10.4) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* Remove the maneuver diagnostics from the log ([970bb62](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/970bb62f5a96cd695a3c7ebeeda67a025c023839))
+
 ## [1.10.3](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.2...v1.10.3) (2026-12-03)
 
 ### 🐛 Bug Fixes
