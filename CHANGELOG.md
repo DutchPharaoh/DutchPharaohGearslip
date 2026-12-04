@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.4...v1.11.0) (2026-12-04)
+
+### ✨ New Features
+
+* Sharper, smoother video over a wireless connection ([18bd2d0](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/18bd2d05fff9838d8dc26b878025158de7bf06c5))
+
 ## [1.10.4](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.3...v1.10.4) (2026-12-04)
 
 ### 🐛 Bug Fixes

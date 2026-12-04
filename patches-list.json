@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.10.4",
+  "version": "1.11.0",
   "patches": [
     {
       "name": "24-hour arrival time",
@@ -290,6 +290,33 @@
       "name": "Waze pinch to zoom",
       "description": "Lets you zoom the Waze map by pinching, as in Android Auto. Gearslip sends only the zoom, not the scroll, to Waze while you pinch.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.seb3thehacker.gearslip",
+          "name": "Gearslip",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1F1F1F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.4.0-alpha",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Wireless video quality",
+      "description": "Over a wireless connection, Gearslip sends 30 frames per second at about a third of the cable's bitrate (at most 8 Mbit/s). This sends 60 frames per second when the car offers it, and 60% of the cable's bitrate, at most 15 Mbit/s. Turn on Adaptive video quality, in case the car's Wi-Fi can't keep up.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
