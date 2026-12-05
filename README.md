@@ -38,6 +38,7 @@ A patched APK has a different signature, so it cannot update an official install
 | **Lanes image** | Shows the lanes image a navigation app sends (as Android Auto does) instead of Gearslip's own drawing of the lane list. Waze puts one placeholder lane, a right arrow, in that list at every turn; the real lanes are only in the image. |
 | **No route auto-start** | Removes the 5-second countdown on the Go button of a route preview (alternative routes in Waze), so the route only starts when you tap Go, as in Android Auto. |
 | **Wireless video quality** (off by default) | Over a wireless connection Gearslip sends 30 fps at about a third of the cable's bitrate (at most 8 Mbit/s). This sends 60 fps when the car offers it, at 60% of the cable's bitrate (at most 15 Mbit/s). Use it with Adaptive video quality on. |
+| **Directions on the car's dashboard** | Claims the car's navigation focus while an app navigates, as Android Auto does, so the car can show the turns and distances Gearslip sends on its instrument cluster. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 
 ## Status of JohninNL's Gearslip-related patches
