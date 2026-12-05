@@ -1,3 +1,9 @@
+## [1.13.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.13.0...v1.13.1) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* Ask for the car's navigation focus again on a new route ([bbc8418](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/bbc84184856cf51c6254d44a5a2c40caccded238))
+
 ## [1.13.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.12.0...v1.13.0) (2026-12-05)
 
 ### ✨ New Features
