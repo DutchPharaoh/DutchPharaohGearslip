@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0** (`main`) · **12 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0** (`main`) · **13 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -12,6 +12,7 @@
 |---|---|
 | **24-hour arrival time** | Shows the arrival time of navigation apps as a 24-hour clock (21:03) instead of 9:03 p.m. |
 | **Audio with a locked phone** | Starts the car audio (audio through Gearslip) when the phone is still locked as it is connected. Gearslip shows itself over the lock screen only for the moment it asks Android for the audio, then steps aside to the lock screen again. |
+| **Directions on the car's dashboard** | Claims the car's navigation focus while an app navigates, as Android Auto does, so the car shows the turns and distances Gearslip sends on its dashboard (instrument cluster). |
 | **High resolution video** | Uses the car's sharpest video format, up to 1920x1080, on cars whose touchscreen reports a smaller size. |
 | **Keep music player entries** | Shows only the music player when an app also provides a car Settings service, including YT Music Morphe. |
 | **Lanes image** | Shows the lanes image a navigation app sends, as Android Auto does, instead of Gearslip's own drawing of the lane list. Waze sends a single placeholder lane (a right arrow) in that list, and the real lanes only in the image. |

@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.11.0...v1.12.0) (2026-12-05)
+
+### ✨ New Features
+
+* Claim the car's navigation focus for dashboard directions ([acf59da](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/acf59da13633226d9f12031be894df65d96bf86e))
+
 ## [1.11.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.10.4...v1.11.0) (2026-12-04)
 
 ### ✨ New Features
