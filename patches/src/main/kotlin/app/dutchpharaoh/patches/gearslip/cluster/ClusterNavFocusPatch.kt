@@ -62,6 +62,12 @@ val clusterNavFocusPatch = patch(
             )
         }
 
+        // After the car stopped the cluster (end of a route), it only starts it again once it hands over the focus.
+        ClusterStatusFingerprint.method.addInstructions(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->beforeTick(Ljava/lang/Object;)V",
+        )
+
         ClusterSendTurnFingerprint.method.addInstructions(
             0,
             "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->sendStep(Ljava/lang/Object;Ljava/lang/Object;)V",

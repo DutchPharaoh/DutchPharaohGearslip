@@ -32,24 +32,48 @@ public final class ClusterNavFocusPatch {
     private ClusterNavFocusPatch() {
     }
 
+    /**
+     * The car stops the cluster when a route ends and the focus goes back to it, and starts it again only
+     * once it hands the focus to the phone. With the cluster stopped Gearslip sends no status, so a new route
+     * asks for the focus here.
+     */
+    public static void beforeTick(Object clusterNav) {
+        try {
+            if (projected) return;
+            Class<?> type = clusterNav.getClass();
+            if (!type.getField("running").getBoolean(clusterNav)) return;
+            if (type.getField("updatesRequested").getBoolean(clusterNav)) return;
+            Object current = Class.forName("app.seb3thehacker.gearslip.car.NavTurn$Companion")
+                    .getMethod("current").invoke(null);
+            if (current == null) return;
+            requestFocus(clusterNav, true);
+        } catch (Throwable t) {
+            Log.e("DutchPharaoh", "beforeTick", t);
+        }
+    }
+
     /** @param status the navigation status just sent: 1 navigating, 2 not navigating, 3 rerouting */
     public static void statusSent(Object clusterNav, int status) {
         try {
             boolean navigating = status != STATUS_NOT_NAVIGATING;
             if (navigating == projected) return;
-            projected = navigating;
-            sentStep = null;
-            sentPosition = null;
-            Object runner = runner(clusterNav);
-            if (runner == null) return;
-            int focus = navigating ? NAV_FOCUS_PROJECTED : NAV_FOCUS_NATIVE;
-            byte[] message = {0x08, (byte) focus}; // field 1 (focus type), varint
-            Method send = runner.getClass().getMethod("send", int.class, byte[].class, boolean.class, int.class, int.class);
-            send.invoke(runner, NAV_FOCUS_REQUEST, message, true, 0, 0);
-            log("cluster: -> NavFocusRequest(" + (navigating ? "PROJECTED" : "NATIVE") + ")");
+            requestFocus(clusterNav, navigating);
         } catch (Throwable t) {
             Log.e("DutchPharaoh", "statusSent", t);
         }
+    }
+
+    private static void requestFocus(Object clusterNav, boolean navigating) throws Exception {
+        projected = navigating;
+        sentStep = null;
+        sentPosition = null;
+        Object runner = runner(clusterNav);
+        if (runner == null) return;
+        int focus = navigating ? NAV_FOCUS_PROJECTED : NAV_FOCUS_NATIVE;
+        byte[] message = {0x08, (byte) focus}; // field 1 (focus type), varint
+        Method send = runner.getClass().getMethod("send", int.class, byte[].class, boolean.class, int.class, int.class);
+        send.invoke(runner, NAV_FOCUS_REQUEST, message, true, 0, 0);
+        log("cluster: -> NavFocusRequest(" + (navigating ? "PROJECTED" : "NATIVE") + ")");
     }
 
     /** The step as a NavigationNotification (0x8006): {1 step {1 maneuver {1 type, 2 exit, 3 angle}, 2 {1 cue}, 4 {1 road}}} */
