@@ -3,6 +3,7 @@ package app.dutchpharaoh.patches.gearslip.cluster
 import app.dutchpharaoh.patches.shared.Constants.COMPATIBILITY_GEARSLIP
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -22,11 +23,28 @@ internal object ClusterStatusFingerprint : Fingerprint(
     ),
 )
 
+/** `ClusterNav.sendTurn(Step)`: the legacy next-turn event (0x8004). */
+internal object ClusterSendTurnFingerprint : Fingerprint(
+    definingClass = CLUSTER_NAV,
+    name = "sendTurn",
+    returnType = "V",
+    parameters = listOf("Landroidx/car/app/navigation/model/Step;"),
+)
+
+/** `ClusterNav.sendDistance(Distance, Long)`: the legacy next-turn distance event (0x8005). */
+internal object ClusterSendDistanceFingerprint : Fingerprint(
+    definingClass = CLUSTER_NAV,
+    name = "sendDistance",
+    returnType = "V",
+    parameters = listOf("Landroidx/car/app/model/Distance;", "Ljava/lang/Long;"),
+)
+
 @Suppress("unused")
 val clusterNavFocusPatch = patch(
     name = "Directions on the car's dashboard",
-    description = "Claims the car's navigation focus while an app navigates, as Android Auto does, so the car shows " +
-        "the turns and distances Gearslip sends on its dashboard (instrument cluster).",
+    description = "Shows the directions on the car's dashboard (instrument cluster), as Android Auto does: claims the " +
+        "car's navigation focus while an app navigates, and also sends the turns and distances in the newer " +
+        "messages (0x8006/0x8007) that cars on protocol 1.6 and later read.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GEARSLIP)
@@ -43,5 +61,16 @@ val clusterNavFocusPatch = patch(
                 "invoke-static { v$clusterNav, v$status }, $EXTENSION_CLASS->statusSent(Ljava/lang/Object;I)V",
             )
         }
+
+        ClusterSendTurnFingerprint.method.addInstructions(
+            0,
+            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->sendStep(Ljava/lang/Object;Ljava/lang/Object;)V",
+        )
+
+        ClusterSendDistanceFingerprint.method.addInstructions(
+            0,
+            "invoke-static/range { p0 .. p2 }, " +
+                "$EXTENSION_CLASS->sendPosition(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Long;)V",
+        )
     }
 }
