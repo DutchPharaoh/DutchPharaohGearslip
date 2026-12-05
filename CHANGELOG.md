@@ -1,3 +1,9 @@
+## [1.13.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.12.0...v1.13.0) (2026-12-05)
+
+### ✨ New Features
+
+* Send the newer turn and distance messages to the car's dashboard ([95a3fa8](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/95a3fa84d7ff5f570a9dc7ea65988baccec420cc))
+
 ## [1.12.0](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.11.0...v1.12.0) (2026-12-05)
 
 ### ✨ New Features

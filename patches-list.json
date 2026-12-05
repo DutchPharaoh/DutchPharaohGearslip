@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "patches": [
     {
       "name": "24-hour arrival time",
@@ -58,7 +58,7 @@
     },
     {
       "name": "Directions on the car's dashboard",
-      "description": "Claims the car's navigation focus while an app navigates, as Android Auto does, so the car shows the turns and distances Gearslip sends on its dashboard (instrument cluster).",
+      "description": "Shows the directions on the car's dashboard (instrument cluster), as Android Auto does: claims the car's navigation focus while an app navigates, and also sends the turns and distances in the newer messages (0x8006/0x8007) that cars on protocol 1.6 and later read.",
       "default": true,
       "category": null,
       "compatiblePackages": [
