@@ -1,3 +1,9 @@
+## [1.13.2](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.13.1...v1.13.2) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* Send the dashboard turn data again after the car starts the cluster ([cff25c1](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/cff25c1bbbc079b9816372473eee79099ea5e700))
+
 ## [1.13.1](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.13.0...v1.13.1) (2026-12-05)
 
 ### 🐛 Bug Fixes
