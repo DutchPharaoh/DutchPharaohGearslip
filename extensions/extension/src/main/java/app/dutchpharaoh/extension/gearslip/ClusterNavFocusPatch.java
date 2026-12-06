@@ -28,6 +28,11 @@ public final class ClusterNavFocusPatch {
     private static boolean projected;
     private static String sentStep;
     private static String sentPosition;
+    private static long sentStepAt;
+    private static long sentPositionAt;
+
+    /** Unchanged turn data is sent again after this long, in case the car missed it (e.g. before it started the cluster). */
+    private static final long RESEND_MS = 5000;
 
     private ClusterNavFocusPatch() {
     }
@@ -55,6 +60,9 @@ public final class ClusterNavFocusPatch {
     /** @param status the navigation status just sent: 1 navigating, 2 not navigating, 3 rerouting */
     public static void statusSent(Object clusterNav, int status) {
         try {
+            // A status is sent when it changes, and again when the car (re)starts the cluster: send the turn data anew.
+            sentStep = null;
+            sentPosition = null;
             boolean navigating = status != STATUS_NOT_NAVIGATING;
             if (navigating == projected) return;
             requestFocus(clusterNav, navigating);
@@ -97,8 +105,11 @@ public final class ClusterNavFocusPatch {
             if (cue.isEmpty()) cue = road;
 
             String key = type + "|" + cue + "|" + road;
-            if (key.equals(sentStep)) return;
+            long now = android.os.SystemClock.elapsedRealtime();
+            if (key.equals(sentStep) && now - sentStepAt < RESEND_MS) return;
+            boolean changed = !key.equals(sentStep);
             sentStep = key;
+            sentStepAt = now;
 
             ByteArrayOutputStream stepBytes = new ByteArrayOutputStream();
             bytes(stepBytes, 1, maneuverBytes.toByteArray());
@@ -107,7 +118,7 @@ public final class ClusterNavFocusPatch {
             ByteArrayOutputStream message = new ByteArrayOutputStream();
             bytes(message, 1, stepBytes.toByteArray());
             send(clusterNav, NAVIGATION_NOTIFICATION, message.toByteArray());
-            log("cluster: -> step maneuver=" + type + " road=\"" + road + "\"");
+            if (changed) log("cluster: -> step maneuver=" + type + " road=\"" + road + "\"");
         } catch (Throwable t) {
             Log.e("DutchPharaoh", "sendStep", t);
         }
@@ -133,8 +144,10 @@ public final class ClusterNavFocusPatch {
             long seconds = secondsToStep == null ? -1 : secondsToStep;
 
             String key = text + "|" + unit + "|" + seconds;
-            if (key.equals(sentPosition)) return;
+            long now = android.os.SystemClock.elapsedRealtime();
+            if (key.equals(sentPosition) && now - sentPositionAt < RESEND_MS) return;
             sentPosition = key;
+            sentPositionAt = now;
 
             ByteArrayOutputStream distanceBytes = new ByteArrayOutputStream();
             varint(distanceBytes, 1, meters);
