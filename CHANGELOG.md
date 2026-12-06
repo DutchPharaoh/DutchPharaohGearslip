@@ -1,3 +1,9 @@
+## [1.13.3](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.13.2...v1.13.3) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* Publish the dashboard turn data resend (v1.13.2's release failed on a GitHub timeout) ([b330afd](https://github.com/DutchPharaoh/DutchPharaohGearslip/commit/b330afd260600f96fde31d4094408022fee77e35))
+
 ## [1.13.2](https://github.com/DutchPharaoh/DutchPharaohGearslip/compare/v1.13.1...v1.13.2) (2026-12-06)
 
 ### 🐛 Bug Fixes
